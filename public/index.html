@@ -50,7 +50,7 @@
       <div class="preview-banner" id="previewBanner" hidden>Локальный предпросмотр: интерфейс открыт из файла, сервер недоступен. Кнопки не отправляют запросы. Реальная работа — после публикации в Cloudflare.</div>
       <header class="topbar">
         <div><div class="eyebrow" id="pageEyebrow">СИСТЕМА УПРАВЛЕНИЯ ЛИДАМИ</div><h1 id="pageTitle">Обзор</h1></div>
-        <div class="top-actions"><span class="version-chip">v1.6.0</span><button class="button button-quiet" id="refreshButton" type="button">↻ <span>Обновить</span></button></div>
+        <div class="top-actions"><button class="button button-quiet" id="refreshButton" type="button" aria-label="Выход"><span class="logout-icon">↪</span><span>Выход</span></button></div>
       </header>
 
       <!-- OVERVIEW -->
@@ -105,9 +105,9 @@
             <form id="rulesForm">
               <div class="template-row"><div class="field grow"><label for="templateSelect">Шаблон фильтра</label><select id="templateSelect"><option value="">Текущие условия</option></select></div><div class="field"><label for="templateName">Название для сохранения</label><input id="templateName" placeholder="Например, оптовые заявки"></div><div class="template-actions"><button class="button small" id="saveTemplateButton" type="button">Сохранить шаблон</button><button class="button button-quiet small" id="deleteTemplateButton" type="button">Удалить</button></div></div>
               <div class="field"><label for="matchMode">Тип фильтра</label><select id="matchMode"><option value="keywords">По ключевым словам</option><option value="phrases">По фразам / предложениям</option><option value="both">Оба варианта</option></select></div>
-              <div class="field"><label for="keywords">Ключевые слова (отдельное поле)</label><textarea id="keywords" rows="3" placeholder="куплю&#10;оптом&#10;ищу поставщика"></textarea></div>
-              <div class="field"><label for="phrases">Ключевые фразы и словосочетания (отдельное поле)</label><textarea id="phrases" rows="3" placeholder="ищу поставщика упаковки&#10;готов купить оптом"></textarea></div>
-              <div class="form-row tight"><div class="field"><label for="interval">Проверять каждые, сек</label><input id="interval" type="number" min="15" max="3600" value="30"></div><button class="button" type="submit">Сохранить условия</button></div>
+              <div class="field keyword-builder"><label>Ключевые слова</label><div class="chip-input-row"><input id="keywordEntry" type="text" placeholder="Введите слово и нажмите +"><button class="chip-add" id="keywordAdd" type="button" aria-label="Добавить ключевое слово">＋</button></div><div class="chip-list" id="keywordChips"></div><button type="button" class="chip-expand" id="keywordExpand" hidden></button><textarea id="keywords" rows="3" hidden></textarea></div>
+              <div class="field keyword-builder phrase-builder"><label>Ключевые фразы и словосочетания</label><div class="chip-input-row"><input id="phraseEntry" type="text" placeholder="Введите фразу и нажмите +"><button class="chip-add" id="phraseAdd" type="button" aria-label="Добавить фразу">＋</button></div><div class="chip-list" id="phraseChips"></div><button type="button" class="chip-expand" id="phraseExpand" hidden></button><textarea id="phrases" rows="3" hidden></textarea></div>
+              <div class="form-row tight monitor-choice-row"><div class="field"><label>Проверять каждые</label><div class="choice-wrap"><button type="button" class="choice-trigger" id="intervalTrigger"><span id="intervalLabel">30 сек.</span><span>▾</span></button><div class="choice-menu" id="intervalMenu" hidden><button type="button" data-interval="30">30 сек.</button><button type="button" data-interval="60">1 мин.</button><button type="button" data-interval="120">2 мин.</button><button type="button" data-interval="300">5 мин.</button><button type="button" data-interval="1800">30 мин.</button><button type="button" data-interval="3600">1 час.</button></div><input id="interval" type="number" min="15" max="3600" value="30" hidden></div></div><button class="button" type="submit">Сохранить условия</button></div>
               <small class="hint">Поиск без учёта регистра и «ё/е». Слова и фразы вводятся отдельно; длинная фраза снижает шум.</small>
             </form>
           </div>
@@ -118,7 +118,7 @@
             <hr class="sep">
             <h3>Проверить прямо сейчас</h3>
             <p class="panel-text">Читает последние сообщения выбранных чатов и сразу применяет условия — удобно, чтобы убедиться, что всё работает, не дожидаясь новых сообщений.</p>
-            <div class="form-row tight"><div class="field"><label for="backfill">Последних сообщений в каждом чате</label><input id="backfill" type="number" min="1" max="200" value="50"></div><button class="button" id="checkNow" type="button">Проверить</button></div>
+            <div class="form-row tight monitor-choice-row"><div class="field"><label>Последних сообщений в каждом чате</label><div class="choice-wrap"><button type="button" class="choice-trigger" id="backfillTrigger"><span id="backfillLabel">100 сообщений</span><span>▾</span></button><div class="choice-menu" id="backfillMenu" hidden><button type="button" data-backfill="100">100 сообщений</button><button type="button" data-backfill="200">200 сообщений</button><button type="button" data-backfill="500">500 сообщений</button><button type="button" data-backfill="1000">1000 сообщений</button><button type="button" data-backfill="custom">Свой вариант</button></div><input id="backfill" type="number" min="1" max="2000" value="100" hidden><input id="backfillCustom" type="number" min="1" max="2000" placeholder="Введите количество" hidden></div></div><button class="button" id="checkNow" type="button">Проверить</button></div>
             <div class="result-box" id="checkResult" role="status" aria-live="polite"></div>
           </div>
         </div>
@@ -152,7 +152,7 @@
         </div>
       </section>
 
-      <footer class="footer"><span>LEAD DATABASE MANAGER</span><span>Сборка 1.6.0 · 27.11.2026</span></footer>
+      <footer class="footer"><span>ZAMOVO</span><span>Сборка 1.6.0 · 27.11.2026</span></footer>
     </main>
     <nav class="control-dock" aria-label="Навигация"><a href="#overview" data-nav="overview" title="Обзор" aria-label="Обзор"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg></a><a href="#account" data-nav="account" title="Аккаунт Telegram" aria-label="Аккаунт Telegram"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></a><a href="#monitor" data-nav="monitor" title="Мониторинг" aria-label="Мониторинг"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 16h3"/></svg></a><a href="#leads" data-nav="leads" title="Лиды" aria-label="Лиды"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/><circle cx="17" cy="16" r="1"/></svg></a><a href="#journal" data-nav="journal" title="Журнал" aria-label="Журнал"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></a></nav>
   </div>
