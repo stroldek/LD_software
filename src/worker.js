@@ -47,7 +47,8 @@ function b64url(bytes){return btoa(Array.from(bytes).map(x=>String.fromCharCode(
 function fromB64url(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),x=>x.charCodeAt(0));}
 async function signSession(env){const payload=b64url(new TextEncoder().encode(JSON.stringify({sub:'stroldek',exp:Date.now()+12*60*60*1000})));const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.APP_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);const signature=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(payload));return payload+'.'+b64url(new Uint8Array(signature));}
 async function checkSession(token,env){try{const [payload,sig]=token.split('.');if(!payload||!sig)return false;const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.APP_SECRET),{name:'HMAC',hash:'SHA-256'},false,['verify']);const ok=await crypto.subtle.verify('HMAC',key,fromB64url(sig),new TextEncoder().encode(payload));if(!ok)return false;const data=JSON.parse(new TextDecoder().decode(fromB64url(payload)));return data.sub==='stroldek'&&data.exp>Date.now();}catch{return false;}}
-\nasync function isAdmin(request, env) {
+
+async function isAdmin(request, env) {
   const header = request.headers.get('authorization') || '';
   const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
   if ((!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 20) && (!env.APP_SECRET || env.APP_SECRET.length < 24)) return { ok: false, reason: 'admin_not_configured' };
