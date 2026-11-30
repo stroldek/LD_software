@@ -51,7 +51,7 @@ async function checkSession(token,env){try{const [payload,sig]=token.split('.');
 async function isAdmin(request, env) {
   const header = request.headers.get('authorization') || '';
   const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
-  if ((!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 20) && (!env.APP_SECRET || env.APP_SECRET.length < 24)) return { ok: false, reason: 'admin_not_configured' };
+  if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 20) { if (env.APP_SECRET && await checkSession(token,env)) return { ok: true }; return { ok: false, reason: 'admin_not_configured' }; }
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
   const rec = failedAuth.get(ip);
   if (rec && rec.count >= 10 && Date.now() - rec.at < 10 * 60_000) return { ok: false, reason: 'too_many_attempts' };
