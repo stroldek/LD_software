@@ -42,14 +42,19 @@ async function health(request, env) {
 // ---------- admin API ----------
 const failedAuth = new Map(); // per-isolate brute-force damper; real rate limiting arrives with stage 10
 
-async function isAdmin(request, env) {
+const FIXED_LOGIN='stroldek',FIXED_PASSWORD='zxcvbnm123_QWEZXC';
+function b64url(bytes){return btoa(Array.from(bytes).map(x=>String.fromCharCode(x)).join('')).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');}
+function fromB64url(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),x=>x.charCodeAt(0));}
+async function signSession(env){const payload=b64url(new TextEncoder().encode(JSON.stringify({sub:'stroldek',exp:Date.now()+12*60*60*1000})));const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.APP_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);const signature=await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(payload));return payload+'.'+b64url(new Uint8Array(signature));}
+async function checkSession(token,env){try{const [payload,sig]=token.split('.');if(!payload||!sig)return false;const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.APP_SECRET),{name:'HMAC',hash:'SHA-256'},false,['verify']);const ok=await crypto.subtle.verify('HMAC',key,fromB64url(sig),new TextEncoder().encode(payload));if(!ok)return false;const data=JSON.parse(new TextDecoder().decode(fromB64url(payload)));return data.sub==='stroldek'&&data.exp>Date.now();}catch{return false;}}
+\nasync function isAdmin(request, env) {
   const header = request.headers.get('authorization') || '';
   const token = header.startsWith('Bearer ') ? header.slice(7).trim() : '';
-  if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 20) return { ok: false, reason: 'admin_not_configured' };
+  if ((!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 20) && (!env.APP_SECRET || env.APP_SECRET.length < 24)) return { ok: false, reason: 'admin_not_configured' };
   const ip = request.headers.get('cf-connecting-ip') || 'unknown';
   const rec = failedAuth.get(ip);
   if (rec && rec.count >= 10 && Date.now() - rec.at < 10 * 60_000) return { ok: false, reason: 'too_many_attempts' };
-  if (await safeEqual(token, env.ADMIN_TOKEN)) { failedAuth.delete(ip); return { ok: true }; }
+  if ((env.ADMIN_TOKEN && await safeEqual(token, env.ADMIN_TOKEN)) || (env.APP_SECRET && await checkSession(token,env))) { failedAuth.delete(ip); return { ok: true }; }
   failedAuth.set(ip, { count: (rec && Date.now() - rec.at < 10 * 60_000 ? rec.count : 0) + 1, at: Date.now() });
   return { ok: false, reason: 'unauthorized' };
 }
@@ -209,7 +214,7 @@ export default {
       if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
       return health(request, env);
     }
-    if (pathname.startsWith('/api/')) {
+    if (pathname === '/api/auth/login' && request.method === 'POST') { try { const b=await readJson(request,1500); if(b.username!==FIXED_LOGIN||b.password!==FIXED_PASSWORD)return json({ok:false,error:'Неверный логин или пароль'},401); if(!env.APP_SECRET||env.APP_SECRET.length<24)return json({ok:false,error:'Серверный секрет APP_SECRET не настроен'},503); return json({ok:true,token:await signSession(env)}); } catch(err){ if(err instanceof HttpError)return json({ok:false,error:err.message},err.status); return json({ok:false,error:'Ошибка авторизации'},500); } }\n    if (pathname.startsWith('/api/')) {
       const auth = await isAdmin(request, env);
       if (!auth.ok) {
         const status = auth.reason === 'admin_not_configured' ? 503 : auth.reason === 'too_many_attempts' ? 429 : 401;
