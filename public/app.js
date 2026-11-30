@@ -313,10 +313,10 @@
   }
   function renderMonitor(m, fillForm) {
     if (fillForm) {
-      $('keywords').value = m.settings.keywords || '';
-      $('phrases').value = m.settings.phrases || '';
+      $('keywords').value = m.settings.keywords || ''; if(keywordBuilder)keywordBuilder.refresh();
+      $('phrases').value = m.settings.phrases || ''; if(phraseBuilder)phraseBuilder.refresh();
       $('matchMode').value = m.settings.matchMode || 'keywords';
-      $('interval').value = m.settings.intervalSeconds;
+      $('interval').value = m.settings.intervalSeconds; $('intervalLabel').textContent=({30:'30 сек.',60:'1 мин.',120:'2 мин.',300:'5 мин.',1800:'30 мин.',3600:'1 час.'})[m.settings.intervalSeconds]||m.settings.intervalSeconds+' сек.';
       $('templateSelect').value = m.settings.activeTemplateId || '';
     }
     var running = m.settings.running;
@@ -475,7 +475,12 @@
       .then(function () { btn.disabled = false; });
   }
 
-  function init() {
+  /* 1.6.1 UI widgets */ 
+function initTokenBuilder(textId,entryId,addId,listId,expandId){var ta=$(textId),entry=$(entryId),add=$(addId),list=$(listId),expand=$(expandId),expanded=false;function vals(){return ta.value.split(/[\\n,;]+/).map(function(x){return x.trim();}).filter(Boolean);}function paint(){var v=vals();clear(list);v.forEach(function(word,i){var chip=h('span',{class:'filter-chip'+(!expanded&&i>=4?' hidden-chip':'' )},h('span',{text:word}),h('button',{type:'button',class:'chip-remove',text:'×','aria-label':'Удалить'}));chip.querySelector('.chip-remove').addEventListener('click',function(){v.splice(i,1);ta.value=v.join('\\n');paint();});list.appendChild(chip);});if(v.length>4){expand.hidden=false;expand.textContent=expanded?'Свернуть':'Показать ещё '+(v.length-4);expand.onclick=function(){expanded=!expanded;paint();};}else expand.hidden=true;}function addItem(){var word=entry.value.trim();if(!word)return;var v=vals();if(v.some(function(x){return x.toLowerCase()===word.toLowerCase();})){entry.value='';return;}v.push(word);ta.value=v.join('\\n');entry.value='';paint();}add.addEventListener('click',addItem);entry.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addItem();}});paint();return{refresh:paint};}
+var keywordBuilder,phraseBuilder;
+function initMonitorChoices(){var interval=$('interval'),label=$('intervalLabel'),trigger=$('intervalTrigger'),menu=$('intervalMenu'),back=$('backfill'),bLabel=$('backfillLabel'),bTrigger=$('backfillTrigger'),bMenu=$('backfillMenu'),custom=$('backfillCustom');function lab(n){return({30:'30 сек.',60:'1 мин.',120:'2 мин.',300:'5 мин.',1800:'30 мин.',3600:'1 час.'})[n]||n+' сек.';}trigger.addEventListener('click',function(){menu.hidden=!menu.hidden;bMenu.hidden=true;});menu.querySelectorAll('[data-interval]').forEach(function(x){x.addEventListener('click',function(){interval.value=x.dataset.interval;label.textContent=lab(Number(interval.value));menu.hidden=true;menu.querySelectorAll('button').forEach(function(y){y.classList.toggle('selected',y===x);});});});bTrigger.addEventListener('click',function(){bMenu.hidden=!bMenu.hidden;menu.hidden=true;});bMenu.querySelectorAll('[data-backfill]').forEach(function(x){x.addEventListener('click',function(){if(x.dataset.backfill==='custom'){custom.hidden=false;custom.focus();bLabel.textContent='Свой вариант';}else{back.value=x.dataset.backfill;custom.hidden=true;bLabel.textContent=x.dataset.backfill+' сообщений';}bMenu.hidden=true;});});custom.addEventListener('change',function(){var n=Math.max(1,Math.min(2000,Number(custom.value)||1));back.value=n;bLabel.textContent=n+' сообщений';});}
+function init() {
+    keywordBuilder=initTokenBuilder('keywords','keywordEntry','keywordAdd','keywordChips','keywordExpand'); phraseBuilder=initTokenBuilder('phrases','phraseEntry','phraseAdd','phraseChips','phraseExpand'); initMonitorChoices();
     $('gateForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = $('gateButton'); btn.disabled = true; $('gateError').textContent = '';
@@ -484,7 +489,7 @@
       }).then(function () { btn.disabled = false; });
     });
     $('lockButton').addEventListener('click', function () { lock(''); });
-    $('refreshButton').addEventListener('click', refresh);
+    $('refreshButton').addEventListener('click', function(){lock('');});
     $('credsForm').addEventListener('submit', saveCreds);
     $('diagButton').addEventListener('click', runDiagnostics);
     $('rulesForm').addEventListener('submit', saveRules);
