@@ -214,7 +214,8 @@ export default {
       if (request.method !== 'GET') return json({ ok: false, error: 'method_not_allowed' }, 405);
       return health(request, env);
     }
-    if (pathname === '/api/auth/login' && request.method === 'POST') { try { const b=await readJson(request,1500); if(b.username!==FIXED_LOGIN||b.password!==FIXED_PASSWORD)return json({ok:false,error:'Неверный логин или пароль'},401); if(!env.APP_SECRET||env.APP_SECRET.length<24)return json({ok:false,error:'Серверный секрет APP_SECRET не настроен'},503); return json({ok:true,token:await signSession(env)}); } catch(err){ if(err instanceof HttpError)return json({ok:false,error:err.message},err.status); return json({ok:false,error:'Ошибка авторизации'},500); } }\n    if (pathname.startsWith('/api/')) {
+    if (pathname === '/api/auth/login' && request.method === 'POST') { try { const b=await readJson(request,1500); if(b.username!==FIXED_LOGIN||b.password!==FIXED_PASSWORD)return json({ok:false,error:'Неверный логин или пароль'},401); if(!env.APP_SECRET||env.APP_SECRET.length<24)return json({ok:false,error:'Серверный секрет APP_SECRET не настроен'},503); return json({ok:true,token:await signSession(env)}); } catch(err){ if(err instanceof HttpError)return json({ok:false,error:err.message},err.status); return json({ok:false,error:'Ошибка авторизации'},500); } }
+    if (pathname.startsWith('/api/')) {
       const auth = await isAdmin(request, env);
       if (!auth.ok) {
         const status = auth.reason === 'admin_not_configured' ? 503 : auth.reason === 'too_many_attempts' ? 429 : 401;
