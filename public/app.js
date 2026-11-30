@@ -9,8 +9,8 @@
   var PAGES = {
     overview: ['СИСТЕМА УПРАВЛЕНИЯ ЛИДАМИ', 'Обзор'],
     account: ['ПОДКЛЮЧЕНИЕ', 'Аккаунт Telegram'],
-    monitor: ['ТЕСТОВЫЙ МОНИТОРИНГ', 'Мониторинг чатов'],
-    leads: ['ТЕСТОВАЯ БАЗА', 'Найденные пользователи'],
+    monitor: ['МОНИТОРИНГ', 'Мониторинг чатов'],
+    leads: ['БАЗА ЛИДОВ', 'Найденные пользователи'],
     journal: ['ЖУРНАЛ СОБЫТИЙ', 'Журнал']
   };
   var current = 'overview';
@@ -90,18 +90,16 @@
     $('shell').hidden = true;
     $('gate').hidden = false;
     $('gateError').textContent = message || '';
-    $('gateKey').value = '';
-    $('gateKey').focus();
+    $('gateKey').value = ''; $('gateLogin').value='';
+    $('gateLogin').focus();
   }
   function unlock() {
     $('gate').hidden = true;
     $('shell').hidden = false;
     route();
   }
-  function tryEnter(key) {
-    setKey(key);
-    return api('/api/auth/check').then(unlock);
-  }
+  function tryEnter(key) { setKey(key); return api('/api/auth/check').then(unlock); }
+  function login(username,password){return fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:username,password:password})}).then(function(res){return res.json().then(function(data){if(!res.ok)throw new Error(data.error||'Неверный логин или пароль');return data;});}).then(function(data){setKey(data.token);return api('/api/auth/check').then(unlock);}).catch(function(err){$('gateError').textContent=err.message||'Не удалось войти';throw err;});}
 
   // ---------- routing ----------
   function route() {
@@ -328,7 +326,7 @@
     var tb = clear($('sourcesBody'));
     if (!m.sources.length) tb.appendChild(h('tr', {}, h('td', { colspan: '6', class: 'empty-cell', text: 'Пока нет источников. Выберите потенциальные источники из доступных диалогов.' })));
     m.sources.forEach(function (s) {
-      var kind = { group: 'Чат', supergroup: 'Группа', channel: 'Канал · комментарии' }[s.kind] || s.kind;
+      var kind = { group: 'Чат', supergroup: 'Чат', channel: 'Канал · комментарии' }[s.kind] || s.kind;
       var remove = h('button', { class: 'button button-quiet small', type: 'button', text: 'Убрать' });
       remove.addEventListener('click', function () { guard(function () { return post('/api/monitor/sources/remove', { id: s.id }).then(loadMonitor); }); });
       tb.appendChild(h('tr', {},
@@ -390,11 +388,11 @@
   function renderDialogs() {
     var q=$('dialogFilter').value.trim().toLowerCase(),cat=$('potentialCategory').value,list=clear($('dialogList'));
     var matches=dialogsCache.filter(function(d){return !q||d.title.toLowerCase().includes(q);});
-    if(cat==='group')matches=matches.filter(function(d){return d.kind==='group';});else if(cat==='supergroup')matches=matches.filter(function(d){return d.kind==='supergroup';});else if(cat==='channel')matches=matches.filter(function(d){return d.kind==='channel';});
+    if(cat==='group'||cat==='supergroup')matches=matches.filter(function(d){return d.kind==='group'||d.kind==='supergroup';});else if(cat==='channel')matches=matches.filter(function(d){return d.kind==='channel';});
     // Interleave types according to the intended discovery mix 40/40/20. This is only a local-dialog shortlist, not Telegram global search.
-    if(cat==='all'){var buckets={group:matches.filter(d=>d.kind==='group'),supergroup:matches.filter(d=>d.kind==='supergroup'),channel:matches.filter(d=>d.kind==='channel')};var order=[];while(buckets.group.length||buckets.supergroup.length||buckets.channel.length){if(buckets.group.length)order.push(buckets.group.shift());if(buckets.supergroup.length)order.push(buckets.supergroup.shift());if(buckets.group.length)order.push(buckets.group.shift());if(buckets.supergroup.length)order.push(buckets.supergroup.shift());if(buckets.channel.length)order.push(buckets.channel.shift());matches=order;}}
+    if(cat==='all'){var chats=matches.filter(d=>d.kind==='group'||d.kind==='supergroup'),channels=matches.filter(d=>d.kind==='channel'),order=[];while(chats.length||channels.length){for(var c=0;c<7&&chats.length;c++)order.push(chats.shift());for(var k=0;k<3&&channels.length;k++)order.push(channels.shift());}matches=order;}
     if(!matches.length){list.appendChild(h('li',{class:'muted',text:dialogsCache.length?'Ничего не найдено.':'Чаты не найдены.'}));return;}
-    matches.forEach(function(d){var kind={group:'Чат',supergroup:'Группа',channel:'Канал'}[d.kind]||d.kind;var check=h('input',{type:'checkbox',class:'potential-check',value:d.id,disabled:d.monitored,'aria-label':'Выбрать '+d.title});var title=h('span',{class:'picker-title',text:d.title});var meta=h('span',{class:'potential-meta',text:kind+(d.members?' · '+num(d.members)+' уч.':'')});var addBtn=h('button',{class:'button small'+(d.monitored?' button-quiet':''),type:'button',disabled:d.monitored,text:d.monitored?'В мониторинге':'Добавить'});addBtn.addEventListener('click',function(){addDialogSource(d,addBtn);});var choice=h('label',{class:'potential-check-wrap'},check,h('span',{class:'sr-only',text:'Выбрать источник'}));list.appendChild(h('li',{class:'potential-source-row'+(d.monitored?' is-monitored':'')},choice,title,meta,addBtn));});
+    matches.forEach(function(d){var kind={group:'Чат',supergroup:'Чат',channel:'Канал'}[d.kind]||d.kind;var check=h('input',{type:'checkbox',class:'potential-check',value:d.id,disabled:d.monitored,'aria-label':'Выбрать '+d.title});var title=h('span',{class:'picker-title',text:d.title});var meta=h('span',{class:'potential-meta',text:kind+(d.members?' · '+num(d.members)+' уч.':'')});var addBtn=h('button',{class:'button small'+(d.monitored?' button-quiet':''),type:'button',disabled:d.monitored,text:d.monitored?'В мониторинге':'Добавить'});addBtn.addEventListener('click',function(){addDialogSource(d,addBtn);});var choice=h('label',{class:'potential-check-wrap'},check,h('span',{class:'sr-only',text:'Выбрать источник'}));list.appendChild(h('li',{class:'potential-source-row'+(d.monitored?' is-monitored':'')},choice,title,meta,addBtn));});
     updateSelectAllLabel();
   }
   function addDialogSource(d,btn){btn.disabled=true;btn.textContent='…';post('/api/monitor/sources',{id:d.id}).then(function(){d.monitored=true;toast('Добавлен источник: '+d.title);renderDialogs();return loadMonitor();}).catch(function(e){btn.disabled=false;btn.textContent='Добавить';if(e.status!==401)toast(e.message);});}
@@ -484,7 +482,7 @@ function init() {
     $('gateForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = $('gateButton'); btn.disabled = true; $('gateError').textContent = '';
-      tryEnter($('gateKey').value.trim()).catch(function (err) {
+      login($('gateLogin').value.trim(),$('gateKey').value).catch(function (err) {
         if (err.status === 503) { setKey(''); $('gateError').textContent = 'Сервер не настроен: ' + err.message; }
       }).then(function () { btn.disabled = false; });
     });
