@@ -11,15 +11,7 @@
 </head>
 <body>
   <div class="gate" id="gate" hidden>
-    <form class="gate-card" id="gateForm" autocomplete="off">
-      <div class="brand-mark"><span></span><span></span><span></span></div>
-      <h2>Вход в систему</h2>
-      <p>Введите ключ доступа — значение секрета <code>ADMIN_TOKEN</code>, которое вы задали в Cloudflare.</p>
-      <label for="gateKey">Ключ доступа</label>
-      <input id="gateKey" type="password" autocomplete="current-password" placeholder="Ключ доступа" required>
-      <button class="button button-primary" type="submit" id="gateButton">Войти</button>
-      <div class="result-message error" id="gateError" role="alert"></div>
-    </form>
+    <form class="gate-card" id="gateForm" autocomplete="off"><div class="brand-mark"><span></span><span></span><span></span></div><div class="eyebrow accent">CONTROL CENTER · SECURE ACCESS</div><h2>Вход в систему</h2><p>Авторизация в панели управления мониторингом.</p><label for="gateLogin">Логин</label><input id="gateLogin" type="text" autocomplete="username" placeholder="Логин" required><label for="gateKey">Пароль</label><input id="gateKey" type="password" autocomplete="current-password" placeholder="Пароль" required><button class="button button-primary" type="submit" id="gateButton">Войти</button><div class="result-message error" id="gateError" role="alert"></div></form>
   </div>
 
   <div class="shell" id="shell" hidden>
@@ -129,7 +121,7 @@
           <div class="table-wrap"><table class="data-table"><thead><tr><th>Название</th><th>Тип</th><th>Читаем</th><th>Прочитано</th><th>Последняя проверка</th><th></th></tr></thead><tbody id="sourcesBody"></tbody></table></div>
           <div class="dialog-picker" id="dialogPicker" hidden>
             <div class="picker-head"><strong>Потенциальные источники (доступные диалоги)</strong><input id="dialogFilter" type="search" placeholder="Поиск по теме или названию"></div>
-            <div class="potential-toolbar"><select id="potentialCategory"><option value="all">Все · 40/40/20</option><option value="group">Чаты · 40%</option><option value="supergroup">Группы · 40%</option><option value="channel">Каналы · 20%</option></select><button class="button button-quiet small" id="selectAllSources" type="button">Выбрать все</button><button class="button button-primary small" id="addSelectedSources" type="button">Добавить выбранные</button></div><ul class="picker-list" id="dialogList"></ul><small class="hint">Поиск пока работает по уже доступным диалогам подключённого аккаунта; это не глобальный поиск Telegram.</small>
+            <div class="potential-toolbar"><select id="potentialCategory"><option value="all">Все · 70/30</option><option value="group">Чаты · 70%</option><option value="supergroup">Чаты · 70%</option><option value="channel">Каналы · 30%</option></select><button class="button button-quiet small" id="selectAllSources" type="button">Выбрать все</button><button class="button button-primary small" id="addSelectedSources" type="button">Добавить выбранные</button></div><ul class="picker-list" id="dialogList"></ul><small class="hint">Поиск пока работает по уже доступным диалогам подключённого аккаунта; это не глобальный поиск Telegram.</small>
           </div>
         </div>
 
@@ -142,7 +134,7 @@
       <section class="page" data-page="leads" hidden>
         <div class="panel">
           <div class="panel-head">
-            <div><div class="eyebrow">ТЕСТОВАЯ БАЗА</div><h2>Найденные пользователи <span class="count-chip" id="leadsTotal">0</span></h2></div>
+            <div><div class="eyebrow">БАЗА ЛИДОВ</div><h2>Найденные пользователи <span class="count-chip" id="leadsTotal">0</span></h2></div>
             <div class="top-actions"><button class="button button-primary" id="exportButton" type="button">⇩ Скачать Excel</button><button class="button button-danger" id="clearButton" type="button">Очистить</button></div>
           </div>
           <div class="form-row tight"><div class="field grow"><label for="leadSearch">Поиск по имени, нику, телефону, источнику или тексту</label><input id="leadSearch" type="search" placeholder="Начните вводить…"></div><div class="field"><label for="pageSize">На странице</label><select id="pageSize"><option>25</option><option>50</option><option>100</option></select></div></div>
