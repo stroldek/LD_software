@@ -163,11 +163,11 @@ background-size:160% 160%;animation:ccHazeDrift 32s ease-in-out infinite alterna
 @media(max-width:620px){.topbar>div:first-child{transform:translateX(-24px)}#refreshButton{width:36px;height:36px;min-width:36px}.logout-icon{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
 
-/* Bottom navigation dock: exact physical target at 96 CSS DPI (10 cm × 2 cm) */
+/* Bottom navigation dock: width +25%, height -10% */
 .control-dock{
-  width:min(378px,calc(100vw - 30px))!important;
-  height:76px!important;
-  padding:8px 12px!important;
+  width:min(473px,calc(100vw - 30px))!important;
+  height:68px!important;
+  padding:6px 12px!important;
 }
 .control-dock a{
   width:56px!important;
@@ -180,7 +180,7 @@ background-size:160% 160%;animation:ccHazeDrift 32s ease-in-out infinite alterna
 @media(max-width:600px){
   .control-dock{
     width:calc(100vw - 30px)!important;
-    max-width:378px!important;
-    height:76px!important;
+    max-width:473px!important;
+    height:68px!important;
   }
 }
