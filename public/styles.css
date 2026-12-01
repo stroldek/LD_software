@@ -163,24 +163,24 @@ background-size:160% 160%;animation:ccHazeDrift 32s ease-in-out infinite alterna
 @media(max-width:620px){.topbar>div:first-child{transform:translateX(-24px)}#refreshButton{width:36px;height:36px;min-width:36px}.logout-icon{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
 
-
-/* Control dock: 2x sizing */
-.sidebar{
-  width:min(726px,calc(100vw - 28px))!important;
-  padding:18px 26px!important;
-  border-radius:28px!important;
+/* Bottom navigation dock: exact physical target at 96 CSS DPI (10 cm × 2 cm) */
+.control-dock{
+  width:min(378px,calc(100vw - 30px))!important;
+  height:76px!important;
+  padding:8px 12px!important;
 }
-.sidebar nav{gap:10px!important}
-.sidebar .nav-item{height:82px!important;border-radius:18px!important}
-.sidebar .nav-icon{font-size:36px!important}
-.main{padding-bottom:170px!important}
-@media(max-width:620px){
-  .sidebar{
-    width:calc(100vw - 24px)!important;
-    max-width:726px!important;
-    padding:14px 18px!important;
+.control-dock a{
+  width:56px!important;
+  height:56px!important;
+}
+.control-dock svg{
+  width:26px!important;
+  height:26px!important;
+}
+@media(max-width:600px){
+  .control-dock{
+    width:calc(100vw - 30px)!important;
+    max-width:378px!important;
+    height:76px!important;
   }
-  .sidebar .nav-item{height:72px!important}
-  .sidebar .nav-icon{font-size:32px!important}
-  .main{padding-bottom:155px!important}
 }
