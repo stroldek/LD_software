@@ -343,3 +343,7 @@ input:focus,textarea:focus,select:focus,.choice-trigger:focus,.custom-select-tri
 .plan-target-field>.custom-select-wrap{margin-bottom:0}
 .plan-target-custom{margin-top:8px}
 .plan-target-custom[hidden]{display:none!important}
+
+/* Technical notes live in contextual help markers, not as permanent footnotes. */
+.page[data-page=account] .section-block>.panel-text{display:none}
+#resourceEstimate{display:none!important}
