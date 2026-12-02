@@ -169,7 +169,7 @@
     if (current !== 'account') return;
     var credsPill = $('credsPill');
     if (s.hasCredentials) setPill(credsPill, s.credentialsSource === 'env' ? 'Настроено' : 'Сохранены', 'ok'); else setPill(credsPill, 'Требуется настройка', 'error');
-    if($('credentialsDisclosure')) $('credentialsDisclosure').open=!s.hasCredentials;
+    var disclosure=$('credentialsDisclosure');if(disclosure&&!disclosure.dataset.initialized){disclosure.open=!s.hasCredentials;disclosure.dataset.initialized='1';}if(disclosure){var note=disclosure.querySelector('.disclosure-note');if(note)note.textContent=s.hasCredentials?'Настроено · один раз':'Требуется настройка';}
     $('credsForm').hidden = s.credentialsSource === 'env';
 
     var pillMap = { connected: ['Подключён', 'ok'], qr_pending: ['Ждём сканирования', 'preview'], code_pending: ['Ждём код', 'preview'], password_needed: ['Нужен пароль', 'preview'], connecting: ['Соединяемся…', 'preview'], error: ['Ошибка', 'error'], disconnected: ['Сессия сохранена', 'preview'], logged_out: ['Не подключён', 'error'] };
