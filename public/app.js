@@ -509,7 +509,7 @@ function init() {
       if (v && !/^@[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v)) { toast('Нужен Telegram username в формате @username.'); return; }
       guard(function () { return post('/api/plan/contact', { username: v }).then(function () { toast('Контакт уведомлений сохранён.'); }); });
     });
-    $('planTargetPreset').addEventListener('change',function(){var v=this.value,custom=$('planTargetCustom');if(v==='custom'){custom.hidden=false;if(!Number($('planTarget').value))$('planTarget').value=100;}else{custom.hidden=true;$('planTarget').value=Number(v)||0;}});
+    $('planTargetPreset').addEventListener('change',function(){var v=this.value,custom=$('planTargetCustom');if(v==='custom'){custom.hidden=false;}else{custom.hidden=true;$('planTarget').value=Number(v)||0;}});
     $('planTarget').addEventListener('input',function(){if($('planTargetPreset').value!=='custom'){$('planTargetPreset').value='custom';$('planTargetPreset').dispatchEvent(new Event('change',{bubbles:true}));}});
     $('planTargetMinus').addEventListener('click',function(){var el=$('planTarget');el.value=Math.max(0,(Number(el.value)||0)-10);el.dispatchEvent(new Event('input',{bubbles:true}));});
     $('planTargetPlus').addEventListener('click',function(){var el=$('planTarget');el.value=Math.min(1000000,(Number(el.value)||0)+10);el.dispatchEvent(new Event('input',{bubbles:true}));});
