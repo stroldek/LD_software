@@ -347,3 +347,8 @@ input:focus,textarea:focus,select:focus,.choice-trigger:focus,.custom-select-tri
 /* Technical notes live in contextual help markers, not as permanent footnotes. */
 .page[data-page=account] .section-block>.panel-text{display:none}
 #resourceEstimate{display:none!important}
+
+/* Let iOS-style popovers escape overview cards instead of being clipped. */
+.dashboard-card{overflow:visible!important}
+.dashboard-card:focus-within{z-index:30}
+.custom-select-wrap:focus-within,.choice-wrap:focus-within{z-index:100}
