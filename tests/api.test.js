@@ -160,3 +160,20 @@ test('search is case-insensitive for Cyrillic and ё, and escapes % and _', asyn
   await store.recordHit({ ...base, telegramId: '1', firstName: 'Олег', username: 'oleg_new', sourceTitle: 'Другой чат', messageId: 4 });
   assert.equal((await find('oleg_new')).total, 1);
 });
+
+test('monitoring templates persist through the D1 API without a Telegram RPC', async () => {
+  const { env, db } = makeEnv();
+  const saved = await call(env, '/api/monitor/templates', {
+    method: 'POST',
+    body: { name: 'Оптовые заявки', keywords: 'куплю\\nоптом', phrases: 'нужен поставщик', matchMode: 'both', intervalSeconds: 120 },
+  });
+  assert.equal(saved.status, 200);
+  const result = (await saved.json()).data;
+  assert.equal(result.length, 1);
+  assert.equal(result[0].name, 'Оптовые заявки');
+  assert.equal(result[0].matchMode, 'both');
+  assert.equal(result[0].intervalSeconds, 120);
+  const persisted = await call(env, '/api/monitor/templates');
+  assert.equal((await persisted.json()).data[0].id, result[0].id);
+  assert.equal(db.raw.prepare('SELECT COUNT(*) AS n FROM filter_templates').get().n, 1);
+});
