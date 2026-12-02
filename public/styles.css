@@ -163,14 +163,14 @@ background-size:160% 160%;animation:ccHazeDrift 32s ease-in-out infinite alterna
 @media(max-width:620px){.topbar>div:first-child{transform:translateX(-24px)}#refreshButton{width:36px;height:36px;min-width:36px}.logout-icon{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
 
-/* Bottom navigation dock: enforce requested dimensions */
+/* Bottom navigation dock: width +25%, height -10% from current 473x68 */
 body .shell nav.control-dock{
   box-sizing:border-box!important;
-  width:min(473px,calc(100vw - 30px))!important;
-  min-width:min(473px,calc(100vw - 30px))!important;
-  max-width:473px!important;
-  height:68px!important;
-  min-height:68px!important;
+  width:min(591.25px,calc(100vw - 30px))!important;
+  min-width:min(591.25px,calc(100vw - 30px))!important;
+  max-width:591.25px!important;
+  height:61.2px!important;
+  min-height:61.2px!important;
   padding:6px 12px!important;
 }
 body .shell nav.control-dock>a{
@@ -188,8 +188,8 @@ body .shell nav.control-dock>a>svg{
   body .shell nav.control-dock{
     width:calc(100vw - 30px)!important;
     min-width:calc(100vw - 30px)!important;
-    max-width:473px!important;
-    height:68px!important;
-    min-height:68px!important;
+    max-width:591.25px!important;
+    height:61.2px!important;
+    min-height:61.2px!important;
   }
 }
