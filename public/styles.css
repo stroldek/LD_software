@@ -163,22 +163,46 @@ background-size:160% 160%;animation:ccHazeDrift 32s ease-in-out infinite alterna
 @media(max-width:620px){.topbar>div:first-child{transform:translateX(-24px)}#refreshButton{width:36px;height:36px;min-width:36px}.logout-icon{width:18px;height:18px}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
 
-/* Bottom navigation dock: width +25%, height -10% from current 473x68 */
+/* Bottom navigation dock: 500px glass capsule with a clear active-tab state */
 body .shell nav.control-dock{
   box-sizing:border-box!important;
-  width:min(591.25px,calc(100vw - 30px))!important;
-  min-width:min(591.25px,calc(100vw - 30px))!important;
-  max-width:591.25px!important;
+  width:min(500px,calc(100vw - 30px))!important;
+  min-width:min(500px,calc(100vw - 30px))!important;
+  max-width:500px!important;
   height:61.2px!important;
   min-height:61.2px!important;
-  padding:6px 12px!important;
+  padding:3px 10px!important;
+  border-radius:999px!important;
+  border:1px solid rgba(210,198,255,.2)!important;
+  background:rgba(25,24,38,.66)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.42),0 3px 10px rgba(0,0,0,.2),inset 0 1px 1px rgba(255,255,255,.16)!important;
+  -webkit-backdrop-filter:blur(28px) saturate(155%)!important;
+  backdrop-filter:blur(28px) saturate(155%)!important;
 }
 body .shell nav.control-dock>a{
   box-sizing:border-box!important;
   width:56px!important;
   min-width:56px!important;
-  height:56px!important;
-  min-height:56px!important;
+  height:54px!important;
+  min-height:54px!important;
+  border-radius:999px!important;
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .2s ease!important;
+}
+body .shell nav.control-dock>a:hover{
+  background:rgba(190,166,255,.13)!important;
+  color:#eee5ff!important;
+}
+body .shell nav.control-dock>a.active{
+  color:#f0e8ff!important;
+  background:linear-gradient(145deg,rgba(153,119,235,.48),rgba(100,75,165,.42))!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.24),0 2px 12px rgba(133,101,220,.22),0 0 18px rgba(133,101,220,.12)!important;
+}
+body .shell nav.control-dock>a.active:after{
+  bottom:2px!important;
+  width:16px!important;
+  height:2px!important;
+  background:#d8c5ff!important;
+  box-shadow:0 0 9px rgba(191,159,255,.9)!important;
 }
 body .shell nav.control-dock>a>svg{
   width:26px!important;
@@ -188,8 +212,9 @@ body .shell nav.control-dock>a>svg{
   body .shell nav.control-dock{
     width:calc(100vw - 30px)!important;
     min-width:calc(100vw - 30px)!important;
-    max-width:591.25px!important;
+    max-width:500px!important;
     height:61.2px!important;
     min-height:61.2px!important;
   }
 }
+
