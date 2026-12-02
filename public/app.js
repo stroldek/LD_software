@@ -468,7 +468,7 @@
     e.preventDefault();
     var btn = $('credsButton'); btn.disabled = true;
     post('/api/tg/credentials', { api_id: $('apiId').value, api_hash: $('apiHash').value })
-      .then(function (s) { $('apiHash').value = ''; $('apiId').value = ''; $('loginBody').removeAttribute('data-sig'); toast('Ключи сохранены.'); renderAccount(s); })
+      .then(function (s) { $('apiHash').value = ''; $('apiId').value = ''; $('loginBody').removeAttribute('data-sig'); if($('credentialsDisclosure'))$('credentialsDisclosure').open=false; toast('Ключи сохранены.'); renderAccount(s); })
       .catch(function (err) { if (err.status !== 401) toast(err.message); })
       .then(function () { btn.disabled = false; });
   }
