@@ -520,7 +520,7 @@ function init() {
       var name=$('templateName').value.trim(),button=$('saveTemplateButton');
       if(!name){toast('Введите имя шаблона.');return;}
       button.disabled=true;button.textContent='Сохраняем…';
-      saveRules().then(function(ok){if(!ok)throw new Error('Сначала исправьте ошибки условий фильтра.');return post('/api/monitor/templates',{name:name,keywords:$('keywords').value,phrases:$('phrases').value,matchMode:$('matchMode').value,matchAny:$('matchAny').checked,intervalSeconds:Number($('interval').value)});})
+      saveRules().then(function(ok){if(!ok)throw new Error('Сначала исправьте ошибки условий фильтра.');return post('/api/monitor/templates',{name:name,keywords:$('keywords').value,phrases:$('phrases').value,matchMode:$('matchMode').value,intervalSeconds:Number($('interval').value)});})
       .then(function(list){if(!Array.isArray(list)||!list.some(function(t){return t.name===name;}))throw new Error('Сервер не подтвердил сохранение шаблона.');populateTemplateSelects(list);$('templateName').value='';toast('Шаблон сохранён в базе.');})
       .catch(function(e){if(e.status!==401)toast('Не удалось сохранить шаблон: '+e.message);})
       .then(function(){button.disabled=false;button.textContent='Сохранить шаблон';});
