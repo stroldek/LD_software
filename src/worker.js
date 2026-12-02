@@ -171,7 +171,7 @@ async function adminApi(request, env, url) {
 
   if (route === 'GET /api/monitor/state') return json({ ok: true, data: await call('monitorState') });
   if (route === 'GET /api/monitor/templates') return json({ ok: true, data: await store.listTemplates() });
-  if (route === 'POST /api/monitor/templates') { const b=await readJson(request); return json({ ok:true, data:await call('saveFilterTemplate',b) }); }
+  if (route === 'POST /api/monitor/templates') { const b=await readJson(request); const name=String(b.name||'').trim().slice(0,80); if(!name) throw new HttpError(400,'Введите название шаблона.'); const matchMode=['keywords','phrases','both'].includes(b.matchMode)?b.matchMode:'keywords'; const intervalSeconds=Math.max(15,Math.min(3600,Math.round(Number(b.intervalSeconds)||30))); const template={id:String(b.id||crypto.randomUUID()),name,keywords:String(b.keywords||'').slice(0,8000),phrases:String(b.phrases||'').slice(0,8000),matchMode,matchAny:Boolean(b.matchAny),intervalSeconds}; await store.saveTemplate(template); await store.addLog('info','Сохранён шаблон фильтра: '+name); return json({ok:true,data:await store.listTemplates()}); }
   if (route === 'POST /api/monitor/templates/delete') { const b=await readJson(request); return json({ ok:true, data:await call('deleteFilterTemplate',b.id) }); }
   if (route === 'POST /api/monitor/templates/apply') { const b=await readJson(request); return json({ ok:true, data:await call('applyFilterTemplate',b.id) }); }
   if (route === 'GET /api/plan') return json({ ok:true, data:{ goal:await store.getPlanGoal(), runStats:await store.getRunStats(), leadPeriods:await store.getLeadPeriodCounts() } });
