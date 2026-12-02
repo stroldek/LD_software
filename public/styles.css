@@ -339,3 +339,7 @@ input:focus,textarea:focus,select:focus,.choice-trigger:focus,.custom-select-tri
 .page[data-page=monitor] .run-state{margin:10px 0 14px;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(215,197,255,.08);font-size:12px}
 .page[data-page=monitor] .sep{border-color:rgba(255,255,255,.07);margin:17px 0}
 .page[data-page=monitor] .result-box{border-radius:14px;background:rgba(255,255,255,.035)}
+
+.plan-target-field>.custom-select-wrap{margin-bottom:0}
+.plan-target-custom{margin-top:8px}
+.plan-target-custom[hidden]{display:none!important}
