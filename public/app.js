@@ -168,7 +168,8 @@
   function renderAccount(s) {
     if (current !== 'account') return;
     var credsPill = $('credsPill');
-    if (s.hasCredentials) setPill(credsPill, s.credentialsSource === 'env' ? 'Настроено' : 'Сохранены', 'ok'); else setPill(credsPill, 'Требуется настройка', 'error');\n    if($('credentialsDisclosure')) $('credentialsDisclosure').open=!s.hasCredentials;
+    if (s.hasCredentials) setPill(credsPill, s.credentialsSource === 'env' ? 'Настроено' : 'Сохранены', 'ok'); else setPill(credsPill, 'Требуется настройка', 'error');
+    if($('credentialsDisclosure')) $('credentialsDisclosure').open=!s.hasCredentials;
     $('credsForm').hidden = s.credentialsSource === 'env';
 
     var pillMap = { connected: ['Подключён', 'ok'], qr_pending: ['Ждём сканирования', 'preview'], code_pending: ['Ждём код', 'preview'], password_needed: ['Нужен пароль', 'preview'], connecting: ['Соединяемся…', 'preview'], error: ['Ошибка', 'error'], disconnected: ['Сессия сохранена', 'preview'], logged_out: ['Не подключён', 'error'] };
@@ -194,7 +195,6 @@
           h('span', { text: [me.username ? '@' + me.username : null, me.phoneMasked].filter(Boolean).join(' · ') || '—' }),
           h('small', { text: s.state === 'connected' ? 'Соединение активно' : 'Сессия сохранена — соединение откроется автоматически' })),
         h('button', { class: 'button button-danger', type: 'button', onclick: doLogout, text: 'Выйти из аккаунта' })));
-      body.appendChild(h('p', { class: 'panel-text', text: 'Сессия хранится в зашифрованном виде на сервере. Мониторинг читает выбранные вами чаты. Отправка сообщений предусмотрена только для единичного уведомления о закрытии заданного плана на указанный контакт. Удаление аккаунта этим подключением не предусмотрено.' }));
       stopLoginPolling();
       return;
     }
@@ -480,7 +480,7 @@ function initCustomSelect(id){var sel=$(id);if(!sel||sel.dataset.customized)retu
 function close(){menu.hidden=true;trigger.setAttribute('aria-expanded','false');}
 trigger.addEventListener('click',function(){var opening=menu.hidden;document.querySelectorAll('.custom-select-menu,.choice-menu').forEach(function(m){m.hidden=true;});if(opening){menu.hidden=false;render();fitFloatingMenu(trigger,menu);}else close();});
 document.addEventListener('click',function(e){if(!wrap.contains(e.target))close();});document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});window.addEventListener('resize',function(){if(!menu.hidden)fitFloatingMenu(trigger,menu);});window.addEventListener('scroll',function(){if(!menu.hidden)fitFloatingMenu(trigger,menu);},true);sel.addEventListener('change',render);if(window.MutationObserver)new MutationObserver(render).observe(sel,{childList:true,subtree:true,attributes:true});render();}
-function initCustomSelectSet(){['planTemplate','planSource','templateSelect','matchMode','potentialCategory'].forEach(initCustomSelect);}
+function initCustomSelectSet(){['planTemplate','planSource','templateSelect','matchMode','potentialCategory','pageSize'].forEach(initCustomSelect);}
 
 function initMonitorChoices(){var interval=$('interval'),label=$('intervalLabel'),trigger=$('intervalTrigger'),menu=$('intervalMenu'),back=$('backfill'),bLabel=$('backfillLabel'),bTrigger=$('backfillTrigger'),bMenu=$('backfillMenu'),custom=$('backfillCustom');function lab(n){return({30:'30 сек.',60:'1 мин.',120:'2 мин.',300:'5 мин.',1800:'30 мин.',3600:'1 час.'})[n]||n+' сек.';}function toggle(triggerEl,menuEl,other){var opening=menuEl.hidden;document.querySelectorAll('.custom-select-menu,.choice-menu').forEach(function(m){m.hidden=true;});if(opening){menuEl.hidden=false;fitFloatingMenu(triggerEl,menuEl);}else menuEl.hidden=true;if(other)other.hidden=true;}trigger.addEventListener('click',function(){toggle(trigger,menu,bMenu);});menu.querySelectorAll('[data-interval]').forEach(function(x){x.addEventListener('click',function(){interval.value=x.dataset.interval;label.textContent=lab(Number(interval.value));menu.hidden=true;menu.querySelectorAll('button').forEach(function(y){y.classList.toggle('selected',y===x);});});});bTrigger.addEventListener('click',function(){toggle(bTrigger,bMenu,menu);});bMenu.querySelectorAll('[data-backfill]').forEach(function(x){x.addEventListener('click',function(){if(x.dataset.backfill==='custom'){custom.hidden=false;custom.focus();bLabel.textContent='Свой вариант';}else{back.value=x.dataset.backfill;custom.hidden=true;bLabel.textContent=x.dataset.backfill+' сообщений';}bMenu.hidden=true;});});custom.addEventListener('change',function(){var n=Math.max(1,Math.min(2000,Number(custom.value)||1));back.value=n;bLabel.textContent=n+' сообщений';});[ [trigger,menu],[bTrigger,bMenu] ].forEach(function(pair){window.addEventListener('resize',function(){if(!pair[1].hidden)fitFloatingMenu(pair[0],pair[1]);});window.addEventListener('scroll',function(){if(!pair[1].hidden)fitFloatingMenu(pair[0],pair[1]);},true);});}
 function init() {
