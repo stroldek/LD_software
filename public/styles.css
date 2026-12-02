@@ -328,3 +328,14 @@ input:focus,textarea:focus,select:focus,.choice-trigger:focus,.custom-select-tri
 @media(max-width:900px){.topbar{margin:0 -16px 20px!important;padding:0 18px!important}.two-col{grid-template-columns:1fr!important}.account-grid{grid-template-columns:1fr!important}.plan-row{grid-template-columns:1fr 1fr!important}.plan-target-field{grid-column:1/-1}.template-row{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.topbar{height:66px!important;margin:0 -11px 18px!important;padding:0 13px!important}.brand-logo{width:56px;height:39px}.topbar h1{font-size:19px}.topbar .eyebrow{font-size:8px!important}.main{padding-bottom:115px!important}.dashboard-card{padding:15px!important}.plan-row{grid-template-columns:1fr!important}.plan-target-field{grid-column:auto}.template-row{grid-template-columns:1fr}.template-actions{grid-column:auto}.panel-head{align-items:flex-start!important}.panel-head-actions{gap:7px}.monitor-choice-row{flex-wrap:wrap}.monitor-choice-row .field{flex-basis:100%}.monitor-choice-row>.button{width:100%}.picker-head{align-items:stretch;flex-direction:column}.picker-head input{max-width:none}.control-dock{bottom:10px!important;width:calc(100vw - 24px)!important;min-width:calc(100vw - 24px)!important;height:60px!important}.control-dock a{height:48px!important;width:48px!important}.info-tip:after{right:-12px;width:min(290px,78vw)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dashboard-card,.panel,.button,.control-dock a{transition:none!important}}
+
+/* Reduce visual noise on the monitoring workbench while keeping all controls available. */
+.page[data-page=monitor] .panel-text{display:none}
+.page[data-page=monitor] .picker-technical-note{display:block!important}
+.page[data-page=monitor] .hint:not(.picker-technical-note){display:none}
+.page[data-page=monitor] .section-block{margin-top:18px}
+.page[data-page=monitor] .panel{padding:19px!important}
+.page[data-page=monitor] .two-col{align-items:start}
+.page[data-page=monitor] .run-state{margin:10px 0 14px;padding:13px 15px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(215,197,255,.08);font-size:12px}
+.page[data-page=monitor] .sep{border-color:rgba(255,255,255,.07);margin:17px 0}
+.page[data-page=monitor] .result-box{border-radius:14px;background:rgba(255,255,255,.035)}
