@@ -145,7 +145,13 @@
 
       <footer class="footer"><span>ZAMOVO</span><span>Интерфейс обновлён · 02.12.2026</span></footer>
     </main>
-    <nav class="control-dock" aria-label="Навигация"><a href="#overview" data-nav="overview" title="Обзор" aria-label="Обзор"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg></a><a href="#account" data-nav="account" title="Аккаунт Telegram" aria-label="Аккаунт Telegram"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></a><a href="#monitor" data-nav="monitor" title="Мониторинг" aria-label="Мониторинг"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 16h3"/></svg></a><a href="#leads" data-nav="leads" title="База" aria-label="База"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/><circle cx="17" cy="16" r="1"/></svg></a><a href="#journal" data-nav="journal" title="Журнал" aria-label="Журнал"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></a></nav>
+    <nav class="control-dock" aria-label="Основная навигация">
+      <a href="#overview" data-nav="overview" title="Обзор" aria-label="Обзор"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-6h6v6"/></svg><span>Обзор</span></a>
+      <a href="#account" data-nav="account" title="Аккаунт Telegram" aria-label="Аккаунт Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3.8 10.7c-.9.35-.85 1.62.08 1.9l4.4 1.35 1.65 5.05c.3.92 1.52 1.05 2 .2l2.45-4.2 4.45 3.2c.72.52 1.73.12 1.9-.75L23 5.4c.18-.98-.97-1.78-2-1.4Z"/><path d="m8.3 13.95 9.3-7.1"/></svg><span>Telegram</span></a>
+      <a href="#monitor" data-nav="monitor" title="Мониторинг" aria-label="Мониторинг"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5M8 16h3"/><path d="m16 15 2 2 3-4"/></svg><span>Мониторинг</span></a>
+      <a href="#leads" data-nav="leads" title="База лидов" aria-label="База лидов"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/><circle cx="17" cy="16" r="1"/></svg><span>База</span></a>
+      <a href="#journal" data-nav="journal" title="Журнал" aria-label="Журнал"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg><span>Журнал</span></a>
+    </nav>
   </div>
 
   <dialog class="modal" id="clearPasswordModal"><form method="dialog"><h3>Подтвердить очистку базы</h3><p>Введите пароль панели ADMIN_TOKEN, чтобы удалить все лиды.</p><label for="clearPasswordInput">Пароль панели</label><input id="clearPasswordInput" type="password" autocomplete="current-password"><div class="modal-actions"><button class="button button-quiet" value="cancel">Отмена</button><button class="button button-danger" value="ok">Очистить базу</button></div></form></dialog>
