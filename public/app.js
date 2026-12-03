@@ -169,7 +169,6 @@
     if (current !== 'account') return;
     var credsPill = $('credsPill');
     if (s.hasCredentials) setPill(credsPill, s.credentialsSource === 'env' ? 'Настроено' : 'Сохранены', 'ok'); else setPill(credsPill, 'Требуется настройка', 'error');
-    var disclosure=$('credentialsDisclosure');if(disclosure&&!disclosure.dataset.initialized){disclosure.open=!s.hasCredentials;disclosure.dataset.initialized='1';}if(disclosure){var note=disclosure.querySelector('.disclosure-note');if(note)note.textContent=s.hasCredentials?'Настроено · один раз':'Требуется настройка';}
     $('credsForm').hidden = s.credentialsSource === 'env';
 
     var pillMap = { connected: ['Подключён', 'ok'], qr_pending: ['Ждём сканирования', 'preview'], code_pending: ['Ждём код', 'preview'], password_needed: ['Нужен пароль', 'preview'], connecting: ['Соединяемся…', 'preview'], error: ['Ошибка', 'error'], disconnected: ['Сессия сохранена', 'preview'], logged_out: ['Не подключён', 'error'] };
@@ -468,7 +467,7 @@
     e.preventDefault();
     var btn = $('credsButton'); btn.disabled = true;
     post('/api/tg/credentials', { api_id: $('apiId').value, api_hash: $('apiHash').value })
-      .then(function (s) { $('apiHash').value = ''; $('apiId').value = ''; $('loginBody').removeAttribute('data-sig'); if($('credentialsDisclosure'))$('credentialsDisclosure').open=false; toast('Ключи сохранены.'); renderAccount(s); })
+      .then(function (s) { $('apiHash').value = ''; $('apiId').value = ''; $('loginBody').removeAttribute('data-sig'); var modal=$('telegramCredentialsModal');if(modal&&modal.open)modal.close();toast('Ключи сохранены.'); renderAccount(s); })
       .catch(function (err) { if (err.status !== 401) toast(err.message); })
       .then(function () { btn.disabled = false; });
   }
@@ -496,6 +495,9 @@ function init() {
     $('lockButton').addEventListener('click', function () { lock(''); });
     $('refreshButton').addEventListener('click', function(){lock('');});
     $('credsForm').addEventListener('submit', saveCreds);
+    $('openTelegramCredentials').addEventListener('click',function(){var modal=$('telegramCredentialsModal');if(modal&&modal.showModal)modal.showModal();else if(modal)modal.setAttribute('open','');});
+    $('closeTelegramCredentials').addEventListener('click',function(){var modal=$('telegramCredentialsModal');if(modal&&modal.close)modal.close();else if(modal)modal.removeAttribute('open');});
+    $('telegramCredentialsModal').addEventListener('click',function(e){if(e.target===this)this.close();});
     $('diagButton').addEventListener('click', runDiagnostics);
     $('rulesForm').addEventListener('submit', saveRules);
     $('runToggle').addEventListener('click', toggleRun);
