@@ -60,32 +60,29 @@
 
       <!-- ACCOUNT -->
       <section class="page" data-page="account" hidden>
-        <div class="account-grid">
-        <div class="panel account-credentials"><details id="credentialsDisclosure" open><summary><span>Настройка приложения Telegram</span><span class="disclosure-note">Один раз</span></summary>
-          <div class="panel-head"><div><div class="eyebrow">ШАГ 1</div><h2>Ключи приложения Telegram</h2></div><span class="status-pill" id="credsPill">—</span></div>
-          <p class="panel-text">API ID и API Hash идентифицируют приложение ZAMOVO, а не Telegram-аккаунт. Один набор ключей можно использовать для входа в разные личные аккаунты: откройте <code>my.telegram.org</code> → войдите по номеру → <b>API development tools</b> → создайте приложение (название любое) → скопируйте <b>api_id</b> и <b>api_hash</b>.</p>
-          <form class="form-row" id="credsForm" autocomplete="off">
+        <div class="account-grid account-grid-reworked">
+          <div class="panel section-block account-diagnostics">
+            <div class="panel-head"><div><div class="eyebrow">СОСТОЯНИЕ СИСТЕМЫ</div><h2>Диагностика соединения</h2></div><div class="panel-head-actions"><button class="info-tip" type="button" aria-label="О диагностике" data-tip="Проверка сервера, базы данных, Telegram-клиента, сетевого соединения и шифрованного рукопожатия. Подробности отображаются только после запуска диагностики.">i</button><button class="button" id="diagButton" type="button">Запустить проверку</button></div></div>
+            <p class="panel-text">Проверяет по очереди: настройки сервера, базу, загрузку библиотеки Telegram, сетевое соединение и шифрованное рукопожатие. Каждый шаг показывает, где именно остановка.</p>
+            <ul class="diag-list" id="diagList"></ul>
+          </div>
+          <div class="panel account-connection">
+            <div class="panel-head"><div><div class="eyebrow">TELEGRAM</div><h2>Подключение аккаунта</h2></div><div class="panel-head-actions"><button class="icon-button credentials-gear" id="openTelegramCredentials" type="button" aria-label="Настройка приложения Telegram" title="Настройка приложения Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6Z"/><path d="m19.4 13.5 1.1.9-1.1 1.9-1.4-.5a7.7 7.7 0 0 1-1.5.9l-.2 1.5h-2.2l-.4-1.4a7.7 7.7 0 0 1-1.8 0l-.8 1.2-1.9-1.1.5-1.4a7.7 7.7 0 0 1-.9-1.5l-1.5-.2v-2.2l1.4-.4a7.7 7.7 0 0 1 0-1.8l-1.2-.8 1.1-1.9 1.4.5a7.7 7.7 0 0 1 1.5-.9l.2-1.5h2.2l.4 1.4a7.7 7.7 0 0 1 1.8 0l.8-1.2 1.9 1.1-.5 1.4a7.7 7.7 0 0 1 .9 1.5l1.5.2v2.2l-1.4.4a7.7 7.7 0 0 1 0 1.8Z"/></svg></button><button class="info-tip" type="button" aria-label="О подключении" data-tip="QR-код подтверждает вход в ваш личный Telegram-аккаунт. Ключи приложения нужны Telegram для идентификации клиента; они сохраняются отдельно и не требуют повторного ввода. Сессия аккаунта хранится на сервере в зашифрованном виде.">i</button><span class="status-pill" id="loginPill">—</span></div></div>
+            <div id="loginBody"></div>
+            <div class="field contact-field"><label for="contactAccount">Контактный аккаунт для уведомления о закрытии плана</label><input id="contactAccount" type="text" placeholder="@username" maxlength="33"><button class="button button-quiet small" id="saveContactButton" type="button">Сохранить контакт</button></div>
+          </div>
+        </div>
+        <dialog class="modal credentials-modal" id="telegramCredentialsModal" aria-labelledby="telegramCredentialsTitle">
+          <div class="modal-head"><div><div class="eyebrow">ОДНОРАЗОВАЯ НАСТРОЙКА</div><h2 id="telegramCredentialsTitle">Приложение Telegram</h2></div><button class="icon-button modal-close" id="closeTelegramCredentials" type="button" aria-label="Закрыть">×</button></div>
+          <p class="panel-text">Укажите API ID и API Hash из раздела API development tools на my.telegram.org. Ключи сохраняются на сервере в зашифрованном виде.</p>
+          <div class="credentials-modal-status"><span class="status-pill" id="credsPill">—</span></div>
+          <form class="form-row credentials-form" id="credsForm" autocomplete="off">
             <div class="field"><label for="apiId">api_id</label><input id="apiId" inputmode="numeric" placeholder="1234567" autocomplete="off"></div>
-            <div class="field grow"><label for="apiHash">api_hash</label><input id="apiHash" type="password" placeholder="32 символа" autocomplete="off"></div>
-            <button class="button" type="submit" id="credsButton">Сохранить</button>
+            <div class="field"><label for="apiHash">api_hash</label><input id="apiHash" type="password" placeholder="32 символа" autocomplete="off"></div>
+            <button class="button button-primary" type="submit" id="credsButton">Сохранить ключи</button>
           </form>
-          <small class="hint" id="credsHint">Ключи сохраняются на сервере в зашифрованном виде и повторно вводить их не требуется.</small>
-          
-        </details></div>
-
-        <div class="panel account-connection">
-          <div class="panel-head"><div><div class="eyebrow">TELEGRAM</div><h2>Подключение аккаунта</h2></div><div class="panel-head-actions"><button class="info-tip" type="button" aria-label="О подключении" data-tip="QR-код подтверждает вход в ваш личный Telegram-аккаунт. Ключи приложения нужны Telegram для идентификации клиента; они сохраняются отдельно и не требуют повторного ввода. Сессия аккаунта хранится на сервере в зашифрованном виде.">i</button><span class="status-pill" id="loginPill">—</span></div></div>
-          <div id="loginBody"></div>
-          <div class="field contact-field"><label for="contactAccount">Контактный аккаунт для уведомления о закрытии плана</label><input id="contactAccount" type="text" placeholder="@username" maxlength="33"><button class="button button-quiet small" id="saveContactButton" type="button">Сохранить контакт</button></div>
-        </div>
-        </div>
-
-        <div class="panel section-block">
-          <div class="panel-head"><div><div class="eyebrow">СОСТОЯНИЕ СИСТЕМЫ</div><h2>Диагностика соединения</h2></div><div class="panel-head-actions"><button class="info-tip" type="button" aria-label="О диагностике" data-tip="Проверка сервера, базы данных, Telegram-клиента, сетевого соединения и шифрованного рукопожатия. Подробности отображаются только после запуска диагностики.">i</button><button class="button" id="diagButton" type="button">Запустить проверку</button></div></div>
-          <p class="panel-text">Проверяет по очереди: настройки сервера, базу, загрузку библиотеки Telegram, сетевое соединение и шифрованное рукопожатие. Каждый шаг показывает, где именно остановка.</p>
-          <ul class="diag-list" id="diagList"></ul>
-        </div>
-
+          <small class="hint" id="credsHint">После сохранения повторно вводить ключи не потребуется.</small>
+        </dialog>
       </section>
 
       <!-- MONITOR -->
