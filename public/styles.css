@@ -573,6 +573,9 @@ label{color:#b9bfcb!important;font-size:11px!important}
 .page[data-page="overview"] .dashboard-grid>.dashboard-card:nth-child(3) .plan-row .custom-select-wrap{
   width:100%;min-width:0;
 }
+.page[data-page="overview"] .dashboard-grid>.dashboard-card:nth-child(3) .plan-row>.field{
+  flex:0 0 auto!important;
+}
 .page[data-page="overview"] .dashboard-grid>.dashboard-card:nth-child(3)>.form-row:last-child{
   display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:auto;padding-top:15px;
 }
