@@ -550,9 +550,13 @@ label{color:#b9bfcb!important;font-size:11px!important}
 .page[data-page="overview"] .dashboard-grid{
   display:grid!important;
   grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
-  grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto!important;
+  grid-template-rows:max-content max-content auto!important;
+  grid-auto-rows:max-content!important;
   gap:16px!important;
   align-items:stretch!important;
+  align-content:start!important;
+  height:auto!important;
+  min-height:0!important;
 }
 .page[data-page="overview"] .dashboard-grid>.dashboard-card:nth-child(1){
   grid-column:1!important;grid-row:1!important;
